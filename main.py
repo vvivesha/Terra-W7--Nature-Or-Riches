@@ -1,4 +1,6 @@
 import turtle
+import random
+import time
 #level and stages/levels
 level = 0
 zero = True
@@ -7,9 +9,16 @@ two = False
 three = False
 four = False
 
+prize = "N/A"
+boost_degree = 1 #1x/none!
+skips = 0 #none
+
 t = turtle.Turtle()
 t1 = turtle.Turtle()
+
 l = turtle.Turtle()
+wall = turtle.Turtle()
+
 sq1 = turtle.Turtle()
 sq2 = turtle.Turtle()
 sq3 = turtle.Turtle()
@@ -21,6 +30,8 @@ screen = turtle.Screen()
 screen.bgcolor("black")
 screen.title("Unclaimed Land - L" + str(level))
 screen.update()
+
+screen.tracer(0)
 
 #measurements!
 width = screen.window_width()
@@ -44,6 +55,10 @@ marginalized_h = height - 50
 
 sq_w = (marginalized_w - 50) / 5
 sq_h = (marginalized_h - 100) / 3
+
+#anim config]
+#shake_num = random.randint[2, 20]
+#shake_deg = random.randint[-180, 180]
 
 #turtle confi:
 t1.penup()
@@ -98,6 +113,7 @@ def title_screen():  #zero
     t1.shapesize(stretch_wid = 20, stretch_len = 20, outline = 2)
     t.showturtle()
     t1.showturtle()
+    screen.update()
     t.color("white")
     t.write("Feelin' lucky?", align = "center", font = ("Impact", 40, "underline"))
     t.hideturtle()
@@ -107,9 +123,38 @@ def title_screen():  #zero
     t.write("<Press L for a surprise>", align = "center", font = ("courier New", 15, "italic"))
 
 def l_surprise():
+    global prize
+    global boost_degree
+    global skips
+    #global shake_deg
+    #global shake_num
+    wall.penup()
+    wall.color("white", "white")
+    wall.shape("square")
+    wall.shapesize(stretch_wid = width, stretch_len = height, outline = 1)
+    wall.setheading(0)
+    wall.showturtle()
+    lucky_list = ["income boost", "skip level"]
+    prize = random.choice(lucky_list)
     t.clear()
     t1.clear()
     t1.hideturtle()
+    l.hideturtle()
+    l.penup()
+    l.goto(0, 0)
+    for shaking in range(8):
+        wall.left(random.randint(-180, 180))
+        wall.forward(random.randint(2, 20))
+        screen.update()
+    if prize == "income boost":
+        boost_deg = [1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2]
+        boost_degree = random.choice(boost_deg)
+        l.color("green")
+        l.write("You won...\n" + str(boost_degree) + "x Income boost!!", align = "center", font = ("Courier New", 20, "bold"))
+    if prize == "skip level":
+        skips += 1
+        l.color("green")
+        l.write("You won...\n" + str(skips) + " skip!", align = "center", font = ("Courier New", 20, "bold"))
 
 
 def one():
@@ -122,9 +167,9 @@ def one():
 title_screen()
 
 screen.listen()
-screen.onkey(one, "space")
+screen.onkeyrelease(one, "space")
 screen.listen()
-screen.onkey(l_surprise, "l")
+screen.onkeyrelease(l_surprise, "l")
 
 
 
