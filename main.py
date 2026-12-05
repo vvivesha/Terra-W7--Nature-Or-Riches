@@ -6,10 +6,10 @@ one = False
 two = False
 three = False
 four = False
-screen = turtle.Screen()
-screen.bgcolor("black")
-screen.title("Unclaimed Land - L" + str(level))
+
 t = turtle.Turtle()
+t1 = turtle.Turtle()
+l = turtle.Turtle()
 sq1 = turtle.Turtle()
 sq2 = turtle.Turtle()
 sq3 = turtle.Turtle()
@@ -17,9 +17,10 @@ r1 = turtle.Turtle()
 r2 = turtle.Turtle()
 r3 = turtle.Turtle()
 
-#turtle confi:
-t.hideturtle()
-t.penup()
+screen = turtle.Screen()
+screen.bgcolor("black")
+screen.title("Unclaimed Land - L" + str(level))
+screen.update()
 
 #measurements!
 width = screen.window_width()
@@ -30,19 +31,46 @@ p_max = width / 2
 n_max = width / 2 * -1
 header_y = u_max - 100
 header = (0, header_y)
+footer_y = n_max + 150  #tenative
+footer = (0, footer_y)  #tenative bc footer_y is tenative :/
+#footers being generously tiny so that the text-based terminal may have space at the bottom.
+
+sq_one_x = n_max + 50
+sq_one = (0, sq_one_x)
 
 #mathy math math:
-marginalized_w = width - 75
-marginalized_h = height - 125
+marginalized_w = width - 25
+marginalized_h = height - 50
 
 sq_w = (marginalized_w - 50) / 5
 sq_h = (marginalized_h - 100) / 3
 
+#turtle confi:
+t1.penup()
+sq1.penup()
+sq2.penup()
+sq3.penup()
+r1.penup()
+r2.penup()
+r3.penup()
+t1.hideturtle()
+t.hideturtle()
+t.color("white")
+t1.color("yellow", "green")
+t.penup()
+sq1.hideturtle()
+
+#squares/plots/land
+sq1.shape("square")
+sq2.shape("square")
+sq3.shape("square")
+
 #turtle sizes! (fixed sizes *hopefully*)
 sq1.shape("square")
-sq1.color("gray")
-sq1.pencolor("white")
+sq1.color("white", "white")  #so no overwriting, hopefully. Also to see the square because I can't see it rn.
+#sq1.pencolor("white")
 sq1.shapesize(stretch_wid = sq_w, stretch_len = sq_h, outline = 2)
+sq1.goto(sq_one)
 
 
 #function group 1:
@@ -64,6 +92,25 @@ def title_screen():  #zero
     t.forward(80)
     t.pencolor("green")
     t.write("<Press Space to exit this screen>", align = "center", font = ("Verdana", 18, "italic"))
+    t.goto(footer)
+    t1.goto(footer)
+    t1.shape("square")
+    t1.shapesize(stretch_wid = 20, stretch_len = 20, outline = 2)
+    t.showturtle()
+    t1.showturtle()
+    t.color("white")
+    t.write("Feelin' lucky?", align = "center", font = ("Impact", 40, "underline"))
+    t.hideturtle()
+    t.setheading(0)
+    t.right(90)
+    t.forward(100)
+    t.write("<Press L for a surprise>", align = "center", font = ("courier New", 15, "italic"))
+
+def l_surprise():
+    t.clear()
+    t1.clear()
+    t1.hideturtle()
+
 
 def one():
     t.clear()
@@ -72,10 +119,14 @@ def one():
     sq2.showturtle()
     sq3.showturtle()
 
+title_screen()
+
 screen.listen()
 screen.onkey(one, "space")
+screen.listen()
+screen.onkey(l_surprise, "l")
 
-title_screen()
+
 
 screen.mainloop()
 turtle.done()
