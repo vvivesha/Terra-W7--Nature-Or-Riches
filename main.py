@@ -45,7 +45,7 @@ p_max = width / 2
 n_max = width / 2 * -1
 header_y = u_max - 100
 header = (0, header_y)
-footer_y = n_max + 150  #tenative
+footer_y = d_max + 150  #tenative
 footer = (0, footer_y)  #tenative bc footer_y is tenative :/
 #footers being generously tiny so that the text-based terminal may have space at the bottom.
 q_spot = (p_max - 25, header_y)
@@ -116,6 +116,9 @@ fps()
 #function group 1:
 def title_screen():  #l_zero
     screen.bgcolor("black")
+    wall.clear()
+    wall.hideturtle()
+    l.clear()
     t1.hideturtle()
     t1.clear()
     t.goto(header)
@@ -134,12 +137,13 @@ def title_screen():  #l_zero
     t.forward(80)
     t.pencolor("green")
     t.write("<Press Space to exit this screen>", align = "center", font = ("Verdana", 18, "italic"))
-    t.goto(footer)
-    t1.goto(footer)
+    t.goto(0, footer_y + 50)
+    t1.goto(0, footer_y + 50)
     t1.shape("square")
-    t1.shapesize(stretch_wid = 20, stretch_len = 20, outline = 1)
+    t1.shapesize(stretch_wid = 10, stretch_len = 20, outline = 1)
+    t1.stamp()
+    t1.hideturtle()
     t.showturtle()
-    t1.showturtle()
     #screen.update()
     t.color("white", "white")
     t.pencolor("white")
@@ -156,10 +160,11 @@ def l_surprise():
     global skips
     #global shake_deg
     #global shake_num
+    t1.clear()
     wall.penup()
     wall.color("white", "white")
     wall.shape("square")
-    wall.shapesize(stretch_wid = width, stretch_len = height, outline = 1)
+    wall.shapesize(stretch_wid = p_max, stretch_len = u_max, outline = 1)
     wall.setheading(0)
     wall.showturtle()
     lucky_list = ["income boost", "skip level"]
@@ -185,14 +190,14 @@ def l_surprise():
         l.color("green")
         l.write("You won...\n" + str(skips) + " skip!", align = "center", font = ("Courier New", 20, "bold"))
     screen.listen()
-    screen.onkey(title_screen, "Enter")
+    screen.onkey(title_screen, "Return")
 
 
 def one():
-    #t.clear()
-    #t.hideturtle()
-    #t1.hideturtle()
-    #t1.clear()
+    t.clear()
+    t.hideturtle()
+    t1.hideturtle()
+    t1.clear()
     screen.bgcolor("green")
     #screen.update()
     sq1.showturtle()
