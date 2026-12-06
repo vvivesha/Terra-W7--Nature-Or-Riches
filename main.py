@@ -29,6 +29,9 @@ r1 = turtle.Turtle()
 r2 = turtle.Turtle()
 r3 = turtle.Turtle()
 
+#test turtles:
+x = turtle.Turtle()
+
 screen = turtle.Screen()
 screen.bgcolor("black")
 screen.title("Unclaimed Land - L" + str(level))
@@ -52,13 +55,20 @@ q_spot = (p_max - 25, header_y)
 
 sq_one_x = n_max + 50
 sq_one = (0, sq_one_x)
+#sq_two_x = sq_one + ((100 - 20) / 3)
+#sq_two = (0, sq_two_x)
+sq_two = (0, 0)
+sq_three_x = p_max - 50
+sq_three = (0, sq_three_x)
 
 #mathy math math:
 marginalized_w = width - 25
 marginalized_h = height - 50
 
-sq_w = (marginalized_w - 50) / 5
-sq_h = (marginalized_h - 100) / 3
+#sq_w = (marginalized_w - 100) / 5
+#sq_h = (marginalized_h - 150) / 3
+sq_w = (width - 85) / 3
+sq_h = (height - 85) / 3
 
 #anim config]
 #shake_num = random.randint[2, 20]
@@ -101,6 +111,13 @@ sq1.color("white", "white")  #so no overwriting, hopefully. Also to see the squa
 #sq1.pencolor("white")
 sq1.shapesize(stretch_wid = sq_w, stretch_len = sq_h, outline = 2)
 sq1.goto(sq_one)
+
+sq_status = "N/A"
+sq_1_status = "N/A"
+stat_sq1 = "*N/A selected"
+selection_ready = False
+sq_1 = "N/A"  #this is the finale
+toggling = "N/A"
 
 def fps():
     global income_changed
@@ -153,6 +170,8 @@ def title_screen():  #l_zero
     t.right(90)
     t.forward(100)
     t.write("<Press L for a surprise>", align = "center", font = ("courier New", 15, "italic"))
+    screen.listen()
+    screen.onkeyrelease(one, "space")
 
 def l_surprise():
     global prize
@@ -192,8 +211,90 @@ def l_surprise():
     screen.listen()
     screen.onkey(title_screen, "Return")
 
+def confirm_select():
+    global toggling
+    global sq_1
+    sq1.clear()
+    sq_1 = toggling
+    return  #***set next thing after "return"
+
+
+
+def cancel_select():
+    global toggling
+    global sq_1
+    sq1.clear()
+    sq1.write("Canceled. \nYou are still toggling " + toggling + "\n Press --> on the selection page \nto select it.", align = "center", font = ("Verdana", 20, "italic"))
+    return
+
+
+def selection():
+    global toggling  #to see what was selected
+    global stat_sq1  #to update this value
+    global sq_1_status  #to finish updating all related values (this one's value)
+    sq1.clear()
+    sq1.write("Preparing to select " + toggling + "; \npress the --> key to continue.\n Press the <-- key to cancel.", align = "center", font = ("Impact", 20, "underline"))
+    screen.listen()
+    screen.onkey(confirm_select, "Right")
+    screen.listen()
+    screen.onkey(cancel_select, "Left")
+
+def none():
+    global stat_sq1
+    global toggling
+    sq1.color("red", "red")
+    sq1.write("N/A " + stat_sq1, align = "center", font = ("Imapct", 15, "bold"))
+    toggling = "N/A"
+
+def dig_site_select():
+    global stat_sq1
+    global toggling
+    sq1.color("green", "white")
+    sq1.write("DIG SITE " + stat_sq1, align = "center", font = ("Impact", 15, "bold"))
+    toggling = "Dig Site"
+    screen.ontimer(none, 1500)
+
+def garden_select():
+    global stat_sq1
+    global toggling
+    sq1.color("green", "white")
+    sq1.write("GARDEN " + stat_sq1, align = "center", font = ("Impact", 15, "bold"))
+    toggling = "Garden"
+    screen.ontimer(dig_site_select, 1500)
+
+def first():
+    global sq_1_status
+    if sq_1_status in ["N/A", "?Garden", "?Dig Site"]:
+        sq1.clear()
+        #sq1.color("gray", "gray")
+        garden_select()
+        #screen.ontimer(garden_select, 1500)
+
+
+screen.listen()
+screen.onkey()    #***is this even needed anymore; figure it out.
 
 def one():
+    global sq_1_status
+    global selection_ready
+    x.write("HIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII", align = "center", font = ("Impact", 20, "bold"))
+    #if sq_1_status == "N/A":  #if sq_status is set as (unused):
+    if selection_ready == False:  #this, outright bc you have to decide on squares in consecutive order. (ez-ier code hopefully)
+        sq1.color("red", "red")
+        sq1.stamp()
+        screen.update()
+        #screen.bgcolor("blue")
+        #screen.update()
+        sq1.pencolor("white")
+        sq1.penup()
+        sq1.goto(0, header_y - 100)
+        sq1.write("Hold spacebar to \ntoggle Garden/Dig Site; \nrelease to select", align = "center", font = ("Verdana", 25, "underline"))
+        sq1.color("red", "red")
+        screen.update()
+        if sq_1_status == "N/A":
+            selection_ready = False
+        if sq_1_status in ["?Garden", "?Dig Site"]:
+            selection_ready = True
     t.clear()
     t.hideturtle()
     t1.hideturtle()
@@ -204,10 +305,13 @@ def one():
     sq2.showturtle()
     sq3.showturtle()
 
-title_screen()
-
 screen.listen()
-screen.onkeyrelease(one, "space")
+screen.onkeypress(first, "space")
+
+title_screen()
+if sq_1_status in ["?Garden", "?Dig Site", "N/A"]:  #***make obtaining these values doable in the first place!!
+    #***add what (function..?) to call upon right here
+
 screen.listen()
 screen.onkeyrelease(l_surprise, "l")
 
