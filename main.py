@@ -244,6 +244,7 @@ def cancel_select():
     global success
    # if success == True:
         #ima commit bc i forgot to and bc i never rly got muc progress and was always lost ever since using "returns" and trying to get to main_screen(). I'll continue this code soona fter committing.
+
     #if selection_ready == False:
         ##return
         #first()
@@ -262,6 +263,9 @@ def selection():
     global stat_sq1  #to update this value
     global sq_1_status  #to finish updating all related values (this one's value)
     global selection_ready
+    global success
+    if success == True:
+        main_screen()
     #if selection_ready == False:
         ##return
         #first()
@@ -280,6 +284,9 @@ def none():
     global toggling
     #global space
     global selection_ready
+    global success
+    if success == True:
+        main_screen()
     #if selection_ready == False:
         ##return
         #first()
@@ -302,6 +309,9 @@ def dig_site_select():
     global toggling
     #global space
     global selection_ready
+    global success
+    if success == True:
+        main_screen()
     #if selection_ready == False:
         ##return
         #first()
@@ -327,6 +337,9 @@ def garden_select():
     global toggling
     #global space
     global selection_ready
+    global success
+    if success == True:
+        main_screen()
     #if selection_ready == False:
         ##return
         #first()
