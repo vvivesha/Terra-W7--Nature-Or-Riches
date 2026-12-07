@@ -17,6 +17,10 @@ skips = 0 #none
 income = 0
 income_changed = False
 earnings_active = False
+earnings = income * boost_degree
+money_time = False
+level_fragments = 0
+progress = -1  #anything but what's in range and can trigger added levels accidentally/unintentionally.
 
 t = turtle.Turtle()
 t1 = turtle.Turtle()
@@ -54,7 +58,8 @@ header = (0, header_y)
 footer_y = d_max + 150  #tenative
 footer = (0, footer_y)  #tenative bc footer_y is tenative :/
 #footers being generously tiny so that the text-based terminal may have space at the bottom.
-q_spot = (p_max - 25, header_y)
+#q_spot = (p_max - 25, header_y)
+q_spot = (header)
 
 sq_one_x = n_max + 50
 sq_one = (0, sq_one_x)
@@ -388,7 +393,7 @@ def first():
         sq1.clear()
         x.penup()
         x.goto(0, 0)
-        x.write("Choose an option.", align = "center", font = ("Impact", 30, "normal"))
+       # x.write("Choose an option.", align = "center", font = ("Impact", 30, "normal"))
         screen.update()
         #sq1.color("gray", "gray")
         garden_select()
@@ -450,6 +455,99 @@ screen.onkey(first, "period")
 screen.listen()
 screen.onkey(l_surprise, "l")
 
+def work():
+    global level
+    global level_fragments
+    global progress
+    global level_changed
+    progress = random.randint(0, 100)
+    if progress == 0:
+        level += 1
+        level_changed = True
+    elif progress >= 90:
+        level += 1
+        level_changed = True
+    elif progress > 50:
+        level_fragments += 1
+        if level_fragments == 2:
+            level += 1
+            level_changed = True
+    elif progress < 50:
+        level_fragments += 1
+        if level_fragments == 5:
+            level += 1
+            level_changed = True
+
+def super_work():
+    global level
+    global level_fragments
+    global level_changed
+    global progress
+    progress = random.randint(40, 110)
+    if progress == 0:
+        level += 1
+        level_changed = True
+    elif progress >= 90:
+        level += 1
+        level_changed = True
+    elif progress > 50:
+        level_fragments += 1
+        if level_fragments == 2:
+            level += 1
+            level_changed = True
+    elif progress < 50:
+        level_fragments += 1
+        if level_fragments == 5:
+            level += 1
+            level_changed = True
+
+def dig():
+    global level
+    global level_fragments
+    global progress
+    global level_changed
+    progress = random.randint(0, 100)
+    if progress == 0:
+        level += 1
+        level_changed = True
+    elif progress >= 90:
+        level += 1
+        level_changed = True
+    elif progress > 50:
+        level_fragments += 1
+        if level_fragments == 2:
+            level += 1
+            level_changed = True
+    elif progress < 50:
+        level_fragments += 1
+        if level_fragments == 5:
+            level += 1
+            level_changed = True
+
+def super_dig():
+    global level
+    global level_fragments
+    global level_changed
+    global progress
+    progress = random.randint(40, 110)
+    if progress == 0:
+        level += 1
+        level_changed = True
+    elif progress >= 90:
+        level += 1
+        level_changed = True
+    elif progress > 50:
+        level_fragments += 1
+        if level_fragments == 2:
+            level += 1
+            level_changed = True
+    elif progress < 50:
+        level_fragments += 1
+        if level_fragments == 5:
+            level += 1
+            level_changed = True
+
+
 
 #def fps():
  #   global income_changed
@@ -475,18 +573,92 @@ def fps():
     global level_changed
     global fps_times
     #if earnings_active == True:
+    if level_changed == True:
+        x.clear()
+        x.color("white", "white")
+        x.write("See this window's title \nto view your current level!\nNext upgrade costs $15\nYour Income is: $" + str(income * boost_degree) + "\nYour level is: " + str(level), align = "center", font = ("Courier New", 15, "italic"))
+        screen.update()
+        level_changed = False
     fps_times += 1
     if fps_times == 16:
         level += 1
         screen.title(sq_1_status + " - L" + level)
     if income_changed == True:
         q.clear()
-        q.write("Income: $" + income * boost_degree)
+        #q.write("Income: $" + str(income * boost_degree))
+        q.write("Income: $" + str(earnings))
+        income_changed = False
     screen.update()
     #screen.ontimer(fps, 16)
 
 fps()
 
+def dig_site_money():
+    global income
+    global income_changed
+    global earnings
+    global level
+    global money_time
+    money_time = True
+    if level == 0:
+        income = 0
+    if level == 1:
+        income = 3
+    if level == 2:
+        income = 5
+    if level == 3:
+        income = 8
+    if level == 4:
+        income = 10
+    if level == 5:
+        income = 15
+    if level == 6:
+        income = 20
+    if level == 7:
+        income = 28
+    if level == 8:
+        income = 45
+    if level == 9:
+        income = 62
+    if level == 10:
+        income = 85
+    if level >= 10:
+        income = 102
+    screen.ontimer(dig_site_money, 1600)
+
+
+def garden_money():
+    global income
+    global income_changed
+    global earnings
+    global level
+    global money_time
+    money_time = True
+    if level == 0:
+        income = 0
+    if level == 1:
+        income = 3
+    if level == 2:
+        income = 5
+    if level == 3:
+        income = 8
+    if level == 4:
+        income = 10
+    if level == 5:
+        income = 15
+    if level == 6:
+        income = 20
+    if level == 7:
+        income = 28
+    if level == 8:
+        income = 45
+    if level == 9:
+        income = 62
+    if level == 10:
+        income = 85
+    if level >= 10:
+        income = 102
+    screen.ontimer(garden_money, 1600)
 
 
 title_screen()
@@ -512,8 +684,9 @@ def main_screen():
         x.hideturtle()
         x.goto(0, 0)
         x.color("white", "white")
-        x.write("See this window's title \nto view your current level!\nNext upgrade costs $15\nYour Income is: $" + str(income * boost_degree), align = "center", font = ("Courier New", 15, "italic"))
+        x.write("See this window's title \nto view your current level!\nNext upgrade costs $15\nYour Income is: $" + str(income * boost_degree) + "\nYour level is: " + str(level), align = "center", font = ("Courier New", 15, "italic"))
         screen.update()
+        garden_money()
     if sq_1_status == "Dig Site":
         sq1.color("brown", "brown")
         #sq1.showturtle()
@@ -524,7 +697,8 @@ def main_screen():
         x.penup()
         x.color("white", "white")
         x.goto(0, 0)
-        x.write("See this window's title \nto view your current level!", align = "center", font = ("Courier New", 15, "italic"))
+        x.write("See this window's title \nto view your current level!\nNext upgrade costs $15\nYour Income is: $" + str(income * boost_degree) + "\nYour level is: " + str(level), align = "center", font = ("Courier New", 15, "italic"))
+        dig_site_money()
         screen.update()
     sq1.shapesize(stretch_wid = 20, stretch_len = 20, outline = 1)
     screen.bgcolor("blue")
@@ -585,10 +759,10 @@ def main_screen():
  #   screen.update()
 
 
-def useless_temp_function():
-    x.penup()
-    x.goto(footer)
-    x.write("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa")
+# def useless_temp_function():
+#     x.penup()
+#     x.goto(footer)
+#     x.write("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa")
 
 #title_screen()
 #if sq_1_status in ["?Garden", "?Dig Site", "N/A"]:  #***make obtaining these values doable in the first place!!
@@ -601,13 +775,27 @@ def useless_temp_function():
   #  one()
 
 #screen.clear()
-def two():
-    screen.bgcolor("pink")
+# def two():
+#     screen.bgcolor("pink")
 
 #main_screen()
 #two()
 
+screen.listen()
+screen.onkey(dig, "d")
+screen.listen()
+screen.onkey(super_dig, "D")
 
+# if money_time == True:
+#     screen.listen()
+#     screen.onkey(work, "w")
+#     screen.listen()
+#     screen.onkey(super_work, "W") #secrettt!
+
+screen.listen()
+screen.onkey(work, "w")
+screen.listen()
+screen.onkey(super_work, "W") #secrettt!
 
 screen.mainloop()
 turtle.done()
