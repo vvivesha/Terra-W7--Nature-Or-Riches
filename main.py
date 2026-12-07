@@ -2,6 +2,8 @@ import turtle
 import random
 import time
 #level and stages/levels
+fps_times = 0
+level_changed = False
 level = 0
 l_zero = True
 l_one = False
@@ -233,8 +235,8 @@ def confirm_select():
     sq1.write("Success!", align = "center", font = ("Courier New", 20, "bold"))
     earnings_active = True
     #return  #***set next thing after "return"
-    #main_screen()
-    return
+    main_screen()
+    #return
 
 
 
@@ -468,7 +470,15 @@ def fps():
     global income
     global earnings_active
     global boost_degree
+    global sq_1_status
+    global level
+    global level_changed
+    global fps_times
     #if earnings_active == True:
+    fps_times += 1
+    if fps_times == 16:
+        level += 1
+        screen.title(sq_1_status + " - L" + level)
     if income_changed == True:
         q.clear()
         q.write("Income: $" + income * boost_degree)
@@ -486,8 +496,37 @@ def main_screen():
     global income
     global income_changed
     global earnings_active
+    global income
+    global boost_degree
     #screen.clear()
     #sq1.clear()
+    sq1.clear()
+    sq1.hideturtle()
+    if sq_1_status == "Garden":
+        sq1.color("brown", "brown")
+        #sq1.showturtle()
+        sq1.stamp()
+        screen.update()
+        #sq1.pencolor("white")
+        x.penup()
+        x.hideturtle()
+        x.goto(0, 0)
+        x.color("white", "white")
+        x.write("See this window's title \nto view your current level!\nNext upgrade costs $15\nYour Income is: $" + str(income * boost_degree), align = "center", font = ("Courier New", 15, "italic"))
+        screen.update()
+    if sq_1_status == "Dig Site":
+        sq1.color("brown", "brown")
+        #sq1.showturtle()
+        sq1.stamp()
+        screen.update()
+        #sq1.pencolor("white")
+        x.hideturtle()
+        x.penup()
+        x.color("white", "white")
+        x.goto(0, 0)
+        x.write("See this window's title \nto view your current level!", align = "center", font = ("Courier New", 15, "italic"))
+        screen.update()
+    sq1.shapesize(stretch_wid = 20, stretch_len = 20, outline = 1)
     screen.bgcolor("blue")
     screen.update()
     sq1.showturtle()
