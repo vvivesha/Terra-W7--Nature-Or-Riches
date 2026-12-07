@@ -14,6 +14,7 @@ boost_degree = 1 #1x/none!
 skips = 0 #none
 income = 0
 income_changed = False
+earnings_active = False
 
 t = turtle.Turtle()
 t1 = turtle.Turtle()
@@ -43,9 +44,9 @@ screen.tracer(0)
 width = screen.window_width()
 height = screen.window_height()
 u_max = height / 2
-d_max = height / 2 * -1
+d_max = (height / 2) * -1
 p_max = width / 2
-n_max = width / 2 * -1
+n_max = (width / 2) * -1
 header_y = u_max - 100
 header = (0, header_y)
 footer_y = d_max + 150  #tenative
@@ -109,8 +110,10 @@ sq3.shape("square")
 sq1.shape("square")
 sq1.color("white", "white")  #so no overwriting, hopefully. Also to see the square because I can't see it rn.
 #sq1.pencolor("white")
-sq1.shapesize(stretch_wid = sq_w, stretch_len = sq_h, outline = 2)
-sq1.goto(sq_one)
+#sq1.shapesize(stretch_wid = sq_w, stretch_len = sq_h, outline = 2)
+sq1.shapesize(stretch_wid = 10, stretch_len = 35, outline = 2)
+#sq1.goto(sq_one)
+sq1.goto(0, 0)
 
 sq_status = "N/A"
 sq_1_status = "N/A"
@@ -119,16 +122,12 @@ selection_ready = False
 sq_1 = "N/A"  #this is the finale
 toggling = "N/A"
 
-def fps():
-    global income_changed
-    global income
-    if income_changed == True:
-        q.clear()
-        q.write("Income: $" + income)
-    screen.update()
-    screen.ontimer(fps, 16)
 
-fps()
+r_key_pressed = False  
+arrow_pressed = False
+# space = "not pressed"
+
+
 
 #function group 1:
 def title_screen():  #l_zero
@@ -153,7 +152,8 @@ def title_screen():  #l_zero
     t.right(90)
     t.forward(80)
     t.pencolor("green")
-    t.write("<Press Space to exit this screen>", align = "center", font = ("Verdana", 18, "italic"))
+    t.write("<Press '.' to exit this screen>", align = "center", font = ("Verdana", 18, "italic"))
+    screen.update()
     t.goto(0, footer_y + 50)
     t1.goto(0, footer_y + 50)
     t1.shape("square")
@@ -169,9 +169,11 @@ def title_screen():  #l_zero
     t.setheading(0)
     t.right(90)
     t.forward(100)
-    t.write("<Press L for a surprise>", align = "center", font = ("courier New", 15, "italic"))
-    screen.listen()
-    screen.onkeyrelease(one, "space")
+    t.write("<Press L for a surprise>", align = "center", font = ("Courier New", 15, "italic"))
+    screen.update()
+    #screen.listen()
+    #screen.onkey(one, "1")
+    #screen.ontimer(title_screen, 5000)
 
 def l_surprise():
     global prize
@@ -183,7 +185,7 @@ def l_surprise():
     wall.penup()
     wall.color("white", "white")
     wall.shape("square")
-    wall.shapesize(stretch_wid = p_max, stretch_len = u_max, outline = 1)
+    wall.shapesize(stretch_wid = 100, stretch_len = 100, outline = 1)
     wall.setheading(0)
     wall.showturtle()
     lucky_list = ["income boost", "skip level"]
@@ -203,96 +205,216 @@ def l_surprise():
         boost_deg = [1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2]
         boost_degree = random.choice(boost_deg)
         l.color("green")
-        l.write("You won...\n" + str(boost_degree) + "x Income boost!!", align = "center", font = ("Courier New", 20, "bold"))
+        l.write("You won...\n" + str(boost_degree) + "x Income boost!!\n Press Enter to go back", align = "center", font = ("Courier New", 20, "bold"))
     if prize == "skip level":
         skips += 1
         l.color("green")
-        l.write("You won...\n" + str(skips) + " skip!", align = "center", font = ("Courier New", 20, "bold"))
+        l.write("You won...\n" + str(skips) + " skip!\n Press Enter to go back", align = "center", font = ("Courier New", 20, "bold"))
     screen.listen()
     screen.onkey(title_screen, "Return")
 
 def confirm_select():
     global toggling
     global sq_1
+    global selection_ready
+    global sq_1_status
+    global earnings_active
     sq1.clear()
+    selection_ready = True
     sq_1 = toggling
-    return  #***set next thing after "return"
+    sq_1_status = toggling
+    stat_sq1 = toggling
+    sq1.color("green", "green")
+    sq1.stamp()
+    sq1.color("white", "white")
+    sq1.write("Success!", align = "center", font = ("Courier New", 20, "bold"))
+    earnings_active = True
+    #return  #***set next thing after "return"
+    #main_screen()
+    return
 
 
 
 def cancel_select():
     global toggling
     global sq_1
+    global selection_ready
+    global stat_sq1
+    global success
+    if success == True:
+        #ima commit bc i forgot to and bc i never rly got muc progress and was always lost ever since using "returns" and trying to get to main_screen(). I'll continue this code soona fter committing.
+    #if selection_ready == False:
+        ##return
+        #first()
     sq1.clear()
-    sq1.write("Canceled. \nYou are still toggling " + toggling + "\n Press --> on the selection page \nto select it.", align = "center", font = ("Verdana", 20, "italic"))
-    return
+    t.clear()
+    t1.clear()
+    stat_sq1 = "N/A"
+    selection_ready = False
+    sq1.write("Canceled. \nYou are still toggling " + toggling + "\n Press . to go back", align = "center", font = ("Verdana", 20, "italic"))
+    #return  #***do i commnent this out or undo that..?
 
 
 def selection():
+    global arrow_pressed
     global toggling  #to see what was selected
     global stat_sq1  #to update this value
     global sq_1_status  #to finish updating all related values (this one's value)
+    global selection_ready
+    #if selection_ready == False:
+        ##return
+        #first()
     sq1.clear()
-    sq1.write("Preparing to select " + toggling + "; \npress the --> key to continue.\n Press the <-- key to cancel.", align = "center", font = ("Impact", 20, "underline"))
+    t.clear()
+    t1.clear()
+    arrow_pressed = True
+    sq1.write("Preparing to select " + toggling + "; \npress + to continue.\n Press - to cancel.", align = "center", font = ("Impact", 20, "underline"))
     screen.listen()
-    screen.onkey(confirm_select, "Right")
+    screen.onkey(confirm_select, "plus")
     screen.listen()
-    screen.onkey(cancel_select, "Left")
+    screen.onkey(cancel_select, "minus")
 
 def none():
     global stat_sq1
     global toggling
+    #global space
+    global selection_ready
+    #if selection_ready == False:
+        ##return
+        #first()
+    #space = "held"
+    sq1.clear()
     sq1.color("red", "red")
+    #sq1.color("red", "red")
+   # sq1.color("black", "black")
+    sq1.stamp()
+    sq1.color("white", "white")
     sq1.write("N/A " + stat_sq1, align = "center", font = ("Imapct", 15, "bold"))
+    screen.update()
     toggling = "N/A"
+    screen.listen()
+    #screen.onkeyrelease(first, "space")
+    screen.ontimer(first, 3000)
 
 def dig_site_select():
     global stat_sq1
     global toggling
-    sq1.color("green", "white")
+    #global space
+    global selection_ready
+    #if selection_ready == False:
+        ##return
+        #first()
+    #space = "held"
+    sq1.clear()
+   # sq1.color("green", "white")
+    sq1.color("blue", "blue")
+    sq1.stamp()
+    sq1.color("white", "white")
     sq1.write("DIG SITE " + stat_sq1, align = "center", font = ("Impact", 15, "bold"))
+    screen.update()
     toggling = "Dig Site"
-    screen.ontimer(none, 1500)
+    screen.listen()
+    screen.onkey(selection, "Right")
+    screen.listen()
+    screen.onkey(selection, "Left")
+    screen.listen()
+    #screen.onkeyrelease(none, "space")
+    screen.ontimer(none, 3000)
 
 def garden_select():
     global stat_sq1
     global toggling
-    sq1.color("green", "white")
+    #global space
+    global selection_ready
+    #if selection_ready == False:
+        ##return
+        #first()
+    #space = "held"
+    sq1.clear()
+    sq1.hideturtle()
+   # sq1.color("green", "white")
+    sq1.color("blue", "blue")
+    sq1.stamp()
+    sq1.color("white", "white")
     sq1.write("GARDEN " + stat_sq1, align = "center", font = ("Impact", 15, "bold"))
+    screen.update()
     toggling = "Garden"
-    screen.ontimer(dig_site_select, 1500)
+    screen.listen()
+    screen.onkey(selection, "Right")
+    screen.listen()
+    screen.onkey(selection, "Left")
+    screen.listen()
+    #screen.onkeyrelease(dig_site_select, "space")
+    screen.ontimer(dig_site_select, 3000)
 
 def first():
     global sq_1_status
+    global sq_1
+    global selection_ready
+    #global space
+    #if selection_ready == False:
+        #return
+    #space = "pressed"
+    if sq_1 in ["Garden", "Dig Site"]:
+        sq1.clear()
+        t.clear()
+        t1.clear()
+        sq1.color("green", "green")
+        sq1.stamp()
+        sq1.pencolor("blue")
+        sq1.write("Success!!", align = "center", font = ("Courier New", 30, "normal"))
+        screen.update()
+        selection_ready = True
+        main_screen()
     if sq_1_status in ["N/A", "?Garden", "?Dig Site"]:
         sq1.clear()
+        x.penup()
+        x.goto(0, 0)
+        x.write("Choose an option.", align = "center", font = ("Impact", 30, "normal"))
+        screen.update()
         #sq1.color("gray", "gray")
         garden_select()
         #screen.ontimer(garden_select, 1500)
 
 
-screen.listen()
-screen.onkey()    #***is this even needed anymore; figure it out.
+#screen.listen()
+#screen.onkey()    #***is this even needed anymore; figure it out.
 
 def one():
     global sq_1_status
     global selection_ready
     x.write("HIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII", align = "center", font = ("Impact", 20, "bold"))
     #if sq_1_status == "N/A":  #if sq_status is set as (unused):
+    if selection_ready == True:
+        sq1.clear()
+        if sq_1 == "Garden":
+            sq1.color("green", "green")
+            screen.update()
+        if sq_1 == "Dig Site":
+            sq1.color("brown", "brown")  #***add continuation from this
+            screen.update()
     if selection_ready == False:  #this, outright bc you have to decide on squares in consecutive order. (ez-ier code hopefully)
-        sq1.color("red", "red")
+        #sq1.color("red", "red")
+        screen.bgcolor("blue")
         sq1.stamp()
         screen.update()
         #screen.bgcolor("blue")
         #screen.update()
-        sq1.pencolor("white")
+        ##sq1.pencolor("white")
         sq1.penup()
-        sq1.goto(0, header_y - 100)
+        sq1.goto(0, 0)
+        sq1.color("red", "red")
+        sq1.stamp()
+        sq1.color("white", "white")
+        #sq1.goto(0, header_y - 100)
         sq1.write("Hold spacebar to \ntoggle Garden/Dig Site; \nrelease to select", align = "center", font = ("Verdana", 25, "underline"))
         sq1.color("red", "red")
         screen.update()
         if sq_1_status == "N/A":
             selection_ready = False
+            screen.listen()
+            screen.onkey(first, "space")  #*** fulfill the promised instructions writitng above abt holding spacebar.
+            #first()
         if sq_1_status in ["?Garden", "?Dig Site"]:
             selection_ready = True
     t.clear()
@@ -300,20 +422,136 @@ def one():
     t1.hideturtle()
     t1.clear()
     screen.bgcolor("green")
-    #screen.update()
-    sq1.showturtle()
-    sq2.showturtle()
-    sq3.showturtle()
+    ##screen.update()
+    #sq1.showturtle()
+    #sq2.showturtle()
+    #sq3.showturtle()
 
 screen.listen()
-screen.onkeypress(first, "space")
+screen.onkey(first, "period")
+screen.listen()
+screen.onkey(l_surprise, "l")
+
+
+#def fps():
+ #   global income_changed
+  #  global income
+   # global earnings_active
+   # global boost_degree
+   # #if earnings_active == True:
+  #  if income_changed == True:
+    #    q.clear()
+   #     q.write("Income: $" + income * boost_degree)
+  #  screen.update()
+    #screen.ontimer(fps, 16)
+
+#fps()
+
+def fps():
+    global income_changed
+    global income
+    global earnings_active
+    global boost_degree
+    #if earnings_active == True:
+    if income_changed == True:
+        q.clear()
+        q.write("Income: $" + income * boost_degree)
+    screen.update()
+    #screen.ontimer(fps, 16)
+
+fps()
+
+
 
 title_screen()
-if sq_1_status in ["?Garden", "?Dig Site", "N/A"]:  #***make obtaining these values doable in the first place!!
-    #***add what (function..?) to call upon right here
 
-screen.listen()
-screen.onkeyrelease(l_surprise, "l")
+def main_screen():
+    global sq_1_status
+    global income
+    global income_changed
+    global earnings_active
+    #screen.clear()
+    #sq1.clear()
+    screen.bgcolor("blue")
+    screen.update()
+    sq1.showturtle()
+    if sq_1_status == "Garden":
+        sq1.color("green", "green")
+        earnings_active = True
+    if sq_1_status == "Dig Site":
+        sq1.color("brown", "brown")
+        earnings_active = True
+    #else:
+        #sq1.color("pink", "pink")
+    screen.update()
+
+
+###sq_1_status
+###income
+###income_changed
+###earnings_active
+
+# #screen.clear()
+# #sq1.clear()
+# screen.bgcolor("blue")
+# screen.update()
+# sq1.showturtle()
+# if sq_1_status == "Garden":
+#     sq1.color("green", "green")
+#     earnings_active = True
+# if sq_1_status == "Dig Site":
+#     sq1.color("brown", "brown")
+#     earnings_active = True
+# #else:
+#     #sq1.color("pink", "pink")
+# screen.update()
+
+# screen.clear()
+# sq1.goto(n_max + 100, 0)
+
+#def main_screen():
+ #   global sq_1_status
+ #   global income
+ #   global income_changed
+  #  global earnings_active
+  #  #screen.clear()
+ #   sq1.clear()
+ #   screen.bgcolor("blue")
+ #   screen.update()
+ #   sq1.showturtle()
+  #  if sq_1_status == "Garden":
+ #       sq1.color("green", "green")
+ #       earnings_active = True
+ #   if sq_1_status == "Dig Site":
+ #       sq1.color("brown", "brown")
+ #       earnings_active = True
+ #   #else:
+  #      #sq1.color("pink", "pink")
+ #   screen.update()
+
+
+def useless_temp_function():
+    x.penup()
+    x.goto(footer)
+    x.write("AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAa")
+
+#title_screen()
+#if sq_1_status in ["?Garden", "?Dig Site", "N/A"]:  #***make obtaining these values doable in the first place!!
+   # #***add what (function..?) to call upon right here
+   # useless_temp_function()
+#if sq_1_status in ["Garden", "Dig Site"] and stat_sq1 in ["Garden", "Dig Site"] and sq_1_status in ["Garden", "Dig Site"]:
+  #  main_screen()
+#else:
+ #   selection_ready = False
+  #  one()
+
+#screen.clear()
+def two():
+    screen.bgcolor("pink")
+
+#main_screen()
+#two()
+
 
 
 screen.mainloop()
