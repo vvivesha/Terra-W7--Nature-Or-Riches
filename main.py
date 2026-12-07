@@ -122,6 +122,8 @@ selection_ready = False
 sq_1 = "N/A"  #this is the finale
 toggling = "N/A"
 
+success = False
+
 
 r_key_pressed = False  
 arrow_pressed = False
