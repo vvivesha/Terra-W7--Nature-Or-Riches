@@ -113,7 +113,7 @@ sq1.color("white", "white")  #so no overwriting, hopefully. Also to see the squa
 #sq1.shapesize(stretch_wid = sq_w, stretch_len = sq_h, outline = 2)
 sq1.shapesize(stretch_wid = 10, stretch_len = 35, outline = 2)
 #sq1.goto(sq_one)
-sq1.goto(0, 0)
+sq1.goto(0, -200)
 
 sq_status = "N/A"
 sq_1_status = "N/A"
@@ -142,20 +142,21 @@ def title_screen():  #l_zero
     t.write("Dig for Treasure... \nor plant a Garden instead!", align = "center", font = ("Impact", 25, "bold"))
     t.setheading(0)
     t.right(90)
-    t.forward(80)
+    t.forward(50)
     t.write("Treasure is rare but worth lots.", align = "center", font = ("Verdana", 20, "bold"))
     t.setheading(0)
     t.right(90)
-    t.forward(90)
+    t.forward(75)
     t.write("Gardens ensure constant Income; \nUpgrade to keep it stabler.", align = "center", font = ("Verdana", 20, "bold"))
     t.setheading(0)
     t.right(90)
-    t.forward(80)
+    t.forward(40)
     t.pencolor("green")
     t.write("<Press '.' to exit this screen>", align = "center", font = ("Verdana", 18, "italic"))
     screen.update()
     t.goto(0, footer_y + 50)
     t1.goto(0, footer_y + 50)
+    #t1.goto(0, footer_y + 50)
     t1.shape("square")
     t1.shapesize(stretch_wid = 10, stretch_len = 20, outline = 1)
     t1.stamp()
@@ -241,7 +242,7 @@ def cancel_select():
     global selection_ready
     global stat_sq1
     global success
-    if success == True:
+   # if success == True:
         #ima commit bc i forgot to and bc i never rly got muc progress and was always lost ever since using "returns" and trying to get to main_screen(). I'll continue this code soona fter committing.
     #if selection_ready == False:
         ##return
