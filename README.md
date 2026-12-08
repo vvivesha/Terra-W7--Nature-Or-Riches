@@ -1,6 +1,6 @@
 # Terra-W7--Nature-Or-Riches
 
-## Would you choose Nature... or $$$????
+## Would you choose Nature... or Riches????
 - Join this Python Turtle game and choose to utilize your plot of land as a Garden or a Dig Site!
 - Dig or Work on the plot of land (Dig for Dig Site, Work for Garden) in order to increase your level (displayed on Python Turtle window's title) and income! (both are displayed on screen).
 
@@ -36,4 +36,6 @@
 - Made for Windows PC, using Python's Turtle feature.
 - See section below for pictures!
 
+## Images:
+<img width="1024" height="724" alt="image" src="https://github.com/user-attachments/assets/a1d7d613-e6e8-4c14-bd5f-7d1cede7a1aa" />
 
