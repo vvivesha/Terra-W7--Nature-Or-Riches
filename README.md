@@ -13,6 +13,7 @@
 
 ## Game Controls:
 - "l" for lucky-booster-roll***
+   - to exit this screen, press "Enter" on your keyboard.
 - "." to begin selection of Garden/Dig Site
 - Wait until you see your desired Garden or Dig Site option, then press "->:" to select.
 - If you'd like to cancel the selection, please press "shift" + "-" (aka type out "_")
@@ -20,8 +21,19 @@
 - After that, wait for your Garden/Dig Site plot of land to load in.
 - Then, if you chose the Garden, press "w" as many times as you'd like to level up and also increase your Income. Note that winning an Income-booster earlier in the game applies to your Income rate, in this game and at this stage. Income is added every 16 seconds. Save up $$$ to level up in-game! (wip)
 - If you chose the Dig Site, press "d" as many times as you want to to level up/increase Income. (Income-booster also applies, here!)
-- 
+
+## The WHY:
+- I've been quite interested in the Python code language and its Turtle feature.
+- Functions have stumped me for ~3 weeks, now.
+- I wanted a decent challenge at my level of code-ability, so I decided to make it my mission to learn more about functions and how to get the Python Turtle game to not crash due to Recursion Errors or other reasons that I have yet to fully understand.
+- I am on a 7-week coding streak that I'd hate to break!
+- I would love to one day master Python and then move on to another coding language.
+
 ## More about the game:
 - You start off at the title screen. Press "l" (lowercase "L") to rolls a penalty-free Income-booster or a free "skip" ***("skip" is a wip and does nothing. If you want a real perk, try restarting the game through rerunning it from its file location in File Explorer, and then reroll until you get an Income-booster.)
-- Rolling via the lucky feature is optional! 
+- Rolling via the lucky feature is optional!
+- This is a WIP! Expect some bugs, and don't always expect the game to be crash-resistant to spammed keys at the wrong timings.
+- Made for Windows PC, using Python's Turtle feature.
+- See section below for pictures!
+
 
