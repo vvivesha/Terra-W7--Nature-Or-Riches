@@ -37,5 +37,15 @@
 - See section below for pictures!
 
 ## Images:
+Title/opening screen: 
+<img width="510" height="599" alt="image" src="https://github.com/user-attachments/assets/18f8e167-1e0e-4003-b9a8-715de5f03cf6" />
+
+Garden screen: 
 <img width="1024" height="724" alt="image" src="https://github.com/user-attachments/assets/a1d7d613-e6e8-4c14-bd5f-7d1cede7a1aa" />
+
+Cycling options screen:
+<img width="508" height="603" alt="image" src="https://github.com/user-attachments/assets/25bde990-ec45-412b-912a-9106cf0ff269" />
+
+Selection prep screen:
+<img width="508" height="598" alt="image" src="https://github.com/user-attachments/assets/265fa257-ee32-41b3-95cc-f9f4a275cf6a" />
 
